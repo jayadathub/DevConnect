@@ -2,7 +2,6 @@ package com.devconnect.DevConnect.service.Impl;
 
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.service.DeveloperService;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -41,8 +40,8 @@ public class DeveloperServiceImpl implements DeveloperService {
 
         List<Developer> developersWithSkill = new ArrayList<>();
 
-        for (Developer developer : developerStore.values()) {
-            if (developer.getSkills().contains(skill)) {
+        for(Developer developer : developerStore.values()) {
+            if(developer.getSkills().contains(skill)) {
                 developersWithSkill.add(developer);
             }
         }
@@ -52,17 +51,44 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     public Developer createDeveloper(Developer newDeveloper) {
-        newDeveloper.setId(counter.getAndIncrement());
-        if (newDeveloper.getId() > 3) {
+
+        if (getDeveloperByEmail(newDeveloper.getEmail()) != null ||
+        getDeveloperByPhone(newDeveloper.getPhoneNumber()) != null) {
+            return null;
+        }
+
+        newDeveloper.setDeveloperId(counter.getAndIncrement());
+        if(newDeveloper.getDeveloperId() > 3) {
             newDeveloper.addSkill("React");
             newDeveloper.addSkill("Java");
         }
         newDeveloper.addSkill("JavaScript");
         newDeveloper.addSkill("Python");
         newDeveloper.addSkill("Numpy");
-        developerStore.put(newDeveloper.getId(), newDeveloper);
+        developerStore.put(newDeveloper.getDeveloperId(), newDeveloper);
+
 
         return newDeveloper;
+    }
+
+    @Override
+    public Developer getDeveloperByEmail(String email) {
+        for (Developer developer : developerStore.values()) {
+            if(developer.getEmail().equals(email)) {
+                return developer;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public Developer getDeveloperByPhone(String phoneNo) {
+        for (Developer developer : developerStore.values()) {
+            if(developer.getPhoneNumber().equals(phoneNo)) {
+                return developer;
+            }
+        }
+        return null;
     }
 
 }
