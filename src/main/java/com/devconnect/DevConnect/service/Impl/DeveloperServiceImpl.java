@@ -41,8 +41,8 @@ public class DeveloperServiceImpl implements DeveloperService {
 
         List<Developer> developersWithSkill = new ArrayList<>();
 
-        for(Developer developer : developerStore.values()) {
-            if(developer.getSkills().contains(skill)) {
+        for (Developer developer : developerStore.values()) {
+            if (developer.getSkills().contains(skill)) {
                 developersWithSkill.add(developer);
             }
         }
@@ -53,7 +53,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public Developer createDeveloper(Developer newDeveloper) {
         newDeveloper.setId(counter.getAndIncrement());
-        if(newDeveloper.getId() > 3) {
+        if (newDeveloper.getId() > 3) {
             newDeveloper.addSkill("React");
             newDeveloper.addSkill("Java");
         }
@@ -61,7 +61,6 @@ public class DeveloperServiceImpl implements DeveloperService {
         newDeveloper.addSkill("Python");
         newDeveloper.addSkill("Numpy");
         developerStore.put(newDeveloper.getId(), newDeveloper);
-
 
         return newDeveloper;
     }
