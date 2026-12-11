@@ -1,38 +1,70 @@
 package com.devconnect.DevConnect.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "projects")
 public class Project {
 
-    private Long projectId;
-    private String projectTitle;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "name", nullable = false)
+    private String name;
+
+    @Column(name = "description")
     private String description;
-    private List<String> skills;
-    private Long ownerId;
-    private String githubUrl;
-    private List<Long> members;
+
+    @Column(name = "status", nullable = false)
+    private String status;
+
+    @ManyToOne
+    @JoinColumn(name = "owner_id", nullable = false, foreignKey = @ForeignKey(name = "projects_owner_fk"))
+    private Developer owner;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    public Project() {
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    // 1-to-Many relationship with ProjectMember
+    @OneToMany(mappedBy = "project")
+    private List<ProjectMember> members = new ArrayList<>();
+
+    @PrePersist
+    protected void onCreate() {
         this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
-
-    public Long getProjectId() {
-        return projectId;
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
     }
 
-    public void setProjectId(Long projectId) {
-        this.projectId = projectId;
+    public Project() {} // No arg constructor --> Required by Spring JPA
+
+    public Long getId() {
+        return id;
     }
 
-    public String getProjectTitle() {
-        return projectTitle;
+    public void setId(Long id) {
+        this.id = id;
     }
 
-    public void setProjectTitle(String projectTitle) {
-        this.projectTitle = projectTitle;
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
@@ -43,36 +75,20 @@ public class Project {
         this.description = description;
     }
 
-    public List<String> getSkills() {
-        return skills;
+    public String getStatus() {
+        return status;
     }
 
-    public void setSkills(List<String> skills) {
-        this.skills = skills;
+    public void setStatus(String status) {
+        this.status = status;
     }
 
-    public Long getOwnerId() {
-        return ownerId;
+    public Developer getOwner() {
+        return owner;
     }
 
-    public void setOwnerId(Long ownerId) {
-        this.ownerId = ownerId;
-    }
-
-    public String getGithubUrl() {
-        return githubUrl;
-    }
-
-    public void setGithubUrl(String githubUrl) {
-        this.githubUrl = githubUrl;
-    }
-
-    public List<Long> getMembers() {
-        return members;
-    }
-
-    public void setMembers(List<Long> members) {
-        this.members = members;
+    public void setOwner(Developer owner) {
+        this.owner = owner;
     }
 
     public LocalDateTime getCreatedAt() {
@@ -81,5 +97,21 @@ public class Project {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public List<ProjectMember> getMembers() {
+        return members;
+    }
+
+    public void setMembers(List<ProjectMember> members) {
+        this.members = members;
     }
 }
