@@ -1,16 +1,14 @@
 package com.devconnect.DevConnect.service.Impl;
 
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class DeveloperServiceImpl implements DeveloperService {
@@ -22,37 +20,33 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public List<Developer> getAllDevelopers() {
-        return developerRepository.findAll();
+    public List<DeveloperResponseDTO> getAllDevelopers() {
+        return List.of();
     }
 
     @Override
-    public Optional<Developer> getDeveloperById(Long developerId) {
-        return developerRepository.findById(developerId);
+    public DeveloperResponseDTO getDeveloperById(Long developerId) {
+        return null;
     }
 
     @Override
-    public List<Developer> getDevelopersBySkill(String skill) {
-
-        return developerRepository.getDeveloperBySkill(skill);
-
+    public List<DeveloperResponseDTO> getDevelopersBySkill(String skill) {
+        return List.of();
     }
 
     @Override
-    public Developer createDeveloper(Developer newDeveloper) {
+    public DeveloperResponseDTO createDeveloper(CreateDeveloperRequestDTO createDeveloperRequestDTO) {
+        return null;
+    }
 
-        if(developerRepository.existsByEmailOrPhoneNumber(newDeveloper.getEmail(),
-                newDeveloper.getPhoneNumber())) {
-            return null;
-        }
+    @Override
+    public DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO updateDeveloperRequestDTO) {
+        return null;
+    }
 
-        newDeveloper.addSkill("React");
-        newDeveloper.addSkill("Java");
-        newDeveloper.addSkill("JavaScript");
-        newDeveloper.addSkill("Python");
-        newDeveloper.addSkill("Numpy");
-
-        return developerRepository.save(newDeveloper);
+    @Override
+    public DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO patchDeveloperRequestDTO) {
+        return null;
     }
 
 }
