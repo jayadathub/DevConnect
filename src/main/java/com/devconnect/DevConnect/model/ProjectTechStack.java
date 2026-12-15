@@ -14,6 +14,11 @@ public class ProjectTechStack {
     @JoinColumn(name = "project_id", nullable = false, foreignKey = @ForeignKey(name = "project_tech_stack_project_fk"))
     private Project project;
 
+    @ManyToOne
+    @MapsId("skillId")
+    @JoinColumn(name = "skill_id", nullable = false, foreignKey = @ForeignKey(name = "project_tech_stack_skill_fk"))
+    private Skill skill;
+
     public ProjectTechStack() {} // No arg constructor --> Required by Spring JPA
 
     public ProjectTechStackKey getId() {
@@ -30,5 +35,13 @@ public class ProjectTechStack {
 
     public void setProject(Project project) {
         this.project = project;
+    }
+
+    public Skill getSkill() {
+        return skill;
+    }
+
+    public void setSkill(Skill skill) {
+        this.skill = skill;
     }
 }
